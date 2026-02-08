@@ -1,0 +1,55 @@
+{% extends 'basic.html' %}
+{% load static %}
+{% block title %} Library Management System {% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+<div class="bg-light min-vh-100">
+    <div class="container-fluid py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-4 fw-bold text-primary mb-4">
+                    <i class="bi bi-book-half me-3"></i>
+                    Welcome to DataFlair Library Management System
+                </h1>
+                <p class="lead fs-5 text-muted mb-5">
+                    You can register as a student. You will be able to issue any book through the admin. After that you need to return the book within 14 days or else a fine of Rs 5 will be charged per day till the book is returned.
+                </p>
+                <a href="/student_registration/" class="btn btn-primary btn-lg px-4 py-3 shadow-sm">
+                    <i class="bi bi-person-plus me-2"></i>Register as Student
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-5">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <img src="{% static 'admin.png' %}" class="img-fluid mb-3" style="max-width: 150px;" alt="Admin">
+                        <h5 class="card-title fw-bold">Admin Portal</h5>
+                        <p class="card-text text-muted">Manage books, students, and system operations</p>
+                        <a href="/admin_login/" class="btn btn-outline-primary btn-lg w-100">
+                            <i class="bi bi-shield-check me-2"></i>Admin Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <img src="{% static 'students.png' %}" class="img-fluid mb-3" style="max-width: 150px;" alt="Student">
+                        <h5 class="card-title fw-bold">Student Portal</h5>
+                        <p class="card-text text-muted">Access your account, view issued books, and more</p>
+                        <a href="/student_login/" class="btn btn-outline-primary btn-lg w-100">
+                            <i class="bi bi-person-circle me-2"></i>Student Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

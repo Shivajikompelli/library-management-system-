@@ -1,0 +1,78 @@
+{% extends 'student_navbar.html' %}
+
+{% block title %} Edit Profile {% endblock %}
+
+{% block css %}
+{% endblock %}
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="bi bi-person-gear me-2"></i>Edit Profile
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST"> {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label fw-bold">
+                                    <i class="bi bi-envelope-fill me-1"></i>Email
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{user.email}}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label fw-bold">
+                                    <i class="bi bi-telephone-fill me-1"></i>Mobile Number
+                                </label>
+                                <input type="number" class="form-control" id="phone" name="phone" value="{{user.student.phone}}" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="branch" class="form-label fw-bold">
+                                    <i class="bi bi-building me-1"></i>Branch Name
+                                </label>
+                                <input type="text" class="form-control" id="branch" name="branch" value="{{user.student.branch}}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="classroom" class="form-label fw-bold">
+                                    <i class="bi bi-mortarboard-fill me-1"></i>Class Name
+                                </label>
+                                <input type="text" class="form-control" id="classroom" name="classroom" value="{{user.student.classroom}}" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="roll_no" class="form-label fw-bold">
+                                    <i class="bi bi-hash me-1"></i>Roll Number
+                                </label>
+                                <input type="text" class="form-control" id="roll_no" name="roll_no" value="{{user.student.roll_no}}" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+    {% if alert %}
+    alert("Profile Updated Successfully.")
+    document.location = "/profile"
+    {% endif %}
+</script>
+{% endblock %}

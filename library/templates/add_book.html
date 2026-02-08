@@ -1,0 +1,65 @@
+{% extends 'admin_navbar.html' %}
+{% load static %}
+{% block title %} Library Management System {% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="bi bi-book me-2"></i>Add New Book
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST"> {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-bold">
+                                <i class="bi bi-book-half me-1"></i>Book Name
+                            </label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter name of the Book" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="author" class="form-label fw-bold">
+                                <i class="bi bi-person me-1"></i>Author Name
+                            </label>
+                            <input type="text" class="form-control" id="author" name="author" placeholder="Enter name of the Author" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="isbn" class="form-label fw-bold">
+                                <i class="bi bi-hash me-1"></i>ISBN Number
+                            </label>
+                            <input type="number" class="form-control" id="isbn" name="isbn" placeholder="Enter ISBN number of the book" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="category" class="form-label fw-bold">
+                                <i class="bi bi-tag me-1"></i>Category
+                            </label>
+                            <input type="text" class="form-control" id="category" name="category" placeholder="Enter Category of the book" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-plus-circle me-2"></i>Add Book
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block js %}
+<script>
+    {% if alert %}
+    alert("Book is added successfully.")
+    document.location = "/view_books"
+    {% endif %}
+</script>
+{% endblock %}
